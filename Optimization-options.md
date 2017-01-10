@@ -18,37 +18,35 @@ Here's a short example that compares the different optimization options. Your mi
 tests/cs/fractal$ mkdir -p bin
 tests/cs/fractal$ mcs Fractal.cs -out:bin/Fractal.exe
 tests/cs/fractal$ time mono bin/Fractal.exe
-Mandelbrot:27337929 Julia:25753505
+Mandelbrot:6839743 Julia:6449238
 
-real    0m0.857s
-user    0m0.852s
+real    0m0.224s
+user    0m0.220s
 sys     0m0.000s
 tests/cs/fractal$ ecsc Fractal.cs -platform clr -Og
 tests/cs/fractal$ time mono bin/Fractal.exe
-Mandelbrot:27337929 Julia:25753505
+Mandelbrot:6839743 Julia:6449238
 
-real    0m1.018s
-user    0m1.012s
+real    0m0.215s
+user    0m0.208s
 sys     0m0.004s
 tests/cs/fractal$ ecsc Fractal.cs -platform clr -O2
 tests/cs/fractal$ time mono bin/Fractal.exe
-Mandelbrot:27337929 Julia:25753505
+Mandelbrot:6839743 Julia:6449238
 
-real    0m0.997s
-user    0m0.996s
-sys     0m0.000s
+real    0m0.215s
+user    0m0.212s
+sys     0m0.004s
 tests/cs/fractal$ ecsc Fractal.cs -platform clr -O3
 tests/cs/fractal$ time mono bin/Fractal.exe
-Mandelbrot:27337929 Julia:25753505
+Mandelbrot:6839743 Julia:6449238
 
-real    0m0.458s
-user    0m0.452s
-sys     0m0.008s
+real    0m0.107s
+user    0m0.104s
+sys     0m0.000s
 ```
 
-It's interesting to see that `mcs` managed beat `ecsc` by a substantial margin in the `-Og` and `-O2` builds. Perhaps this can be attributed an optimization that `mcs` performs and `ecsc` often does not: `mcs` replaces assignments of `new` expressions to `struct` instances by direct constructor calls. This optimization may be the underlying reason for the performance of the `mcs`-generated binary. Unfortunately, said optimization can sometimes break the source code's semantics.
-
-The `-O3` build clearly blows all other executables out of the water in terms of performance.
+It's interesting to see that `mcs`'s results are quite similar to `ecsc`'s for the `-Og` and `-O2` builds. But the `-O3` build clearly blows all other executables out of the water in terms of performance.
 
 ### Tool versions
 
@@ -56,7 +54,7 @@ The versions of the tools that were used to produce these measurements are liste
 
 ```
 $ mono --version
-Mono JIT compiler version 4.4.2 (Stable 4.4.2.11/f72fe45 Fri Jul 29 09:58:49 UTC 2016)
+Mono JIT compiler version 4.6.2 (Stable 4.6.2.16/ac9e222 Tue Jan  3 11:48:26 UTC 2017)
 Copyright (C) 2002-2014 Novell, Inc, Xamarin Inc and Contributors. www.mono-project.com
 	TLS:           __thread
 	SIGSEGV:       altstack
@@ -67,11 +65,11 @@ Copyright (C) 2002-2014 Novell, Inc, Xamarin Inc and Contributors. www.mono-proj
 	LLVM:          supported, not enabled.
 	GC:            sgen
 $ mcs --version
-Mono C# compiler version 4.4.2.0
+Mono C# compiler version 4.6.2.0
 $ ecsc --version
-ecsc version 1.0.6105 (based on Flame 0.8.4)
-EC# parser: Loyc 1.8.0
-Platform: Unix 4.4.0.38
+ecsc version 1.0.6219 (based on Flame 0.9.2)
+EC# parser: Loyc 2.4.3
+Platform: Unix 4.8.0.32
 Console: xterm-256color
 You can check for new releases at https://github.com/jonathanvdc/ecsc/releases
 Thanks for using the EC# compiler! Have fun writing code.
